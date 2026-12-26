@@ -1,0 +1,5 @@
+@charset "UTF-8";
+:root { color-scheme: dark; font-family: "Yu Gothic UI","Meiryo",sans-serif; color: #e8e3f0; background:#0a080f; }
+html, body, #arcana-editor { width:100%; height:100%; margin:0; padding:0; overflow:hidden; }
+#arcana-editor { position:relative; background:#0a080f; }
+

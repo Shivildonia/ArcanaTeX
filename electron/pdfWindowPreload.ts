@@ -1,0 +1,3 @@
+import {contextBridge,ipcRenderer} from 'electron';
+import type {DetachedPdfAPI,PdfJump} from './buildTypes';
+if(process.isMainFrame){const api:DetachedPdfAPI={state:()=>ipcRenderer.invoke('pdf-window:state'),pdf:(pid,id)=>ipcRenderer.invoke('pdf-window:pdf',pid,id),validate:()=>Promise.reject(Error('READ_ONLY_PDF')),exportPdf:()=>Promise.resolve('refused'),inverse:(pid,id,page,x,y)=>ipcRenderer.invoke('pdf-window:inverse',pid,id,page,x,y),onJump:callback=>{const listener=(_e:unknown,j:PdfJump)=>callback(j);ipcRenderer.on('pdf-navigation:jump',listener);return()=>{ipcRenderer.removeListener('pdf-navigation:jump',listener);};}};contextBridge.exposeInMainWorld('arcanaDetachedPdf',Object.freeze(api));}

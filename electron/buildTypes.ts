@@ -1,0 +1,11 @@
+import type { BuildDiagnostic,BuildStatus,EscapeMode,Preset } from './buildPlan';
+export type BuildRequest={fileId:string;preset:Preset;mode:EscapeMode;stopOnError:boolean;force:boolean;draft?:boolean};
+export type PdfArtifact={id:string;sha256:string;bytes:number;pages?:number;partial:boolean;syncSha256?:string;generatedName?:string};
+export type BuildView={projectId:string;id:string|null;status:BuildStatus|'IDLE'|'BUILDING';stage:string;log:string;diagnostics:BuildDiagnostic[];elapsed:number;exitCode:number|null;candidate:PdfArtifact|null;lastGood:PdfArtifact|null;partial:PdfArtifact|null;draft?:boolean};
+export type ExportPdfResult='saved'|'cancelled'|'refused';
+export type PdfSource={relative:string;line:number;sha256:string};
+export type PdfPoint={page:number;x:number;y:number;approximate:boolean};
+export type PdfJump=PdfPoint&{artifactId:string;serial:string};
+export type PdfNavigationAPI={open(projectId:string,id:string):Promise<boolean>;inverse(projectId:string,id:string,page:number,x:number,y:number):Promise<PdfSource|null>;forward(projectId:string,id:string,fileId:string,line:number):Promise<PdfJump|null>;onSource(callback:(pid:string,id:string,source:PdfSource)=>void):()=>void;onJump(callback:(jump:PdfJump)=>void):()=>void};
+export type DetachedPdfAPI={state():Promise<BuildView|null>;pdf(projectId:string,id:string):Promise<Uint8Array|null>;validate(projectId:string,id:string,pages:number,valid:boolean):Promise<BuildView>;exportPdf(projectId:string,id:string):Promise<ExportPdfResult>;inverse(projectId:string,id:string,page:number,x:number,y:number):Promise<boolean>;onJump(callback:(jump:PdfJump)=>void):()=>void};
+export type BuildAPI={start(projectId:string,request:BuildRequest):Promise<BuildView>;status(projectId:string):Promise<BuildView>;cancel(projectId:string):Promise<boolean>;pdf(projectId:string,id:string):Promise<Uint8Array|null>;validate(projectId:string,id:string,pages:number,valid:boolean):Promise<BuildView>;exportPdf(projectId:string,id:string):Promise<ExportPdfResult>};
