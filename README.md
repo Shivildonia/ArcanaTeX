@@ -244,7 +244,7 @@ ArcanaTeXは開発途中のソフトウェアです。
 |---|---|---|
 | [Electron](https://www.electronjs.org/) | 45.8.2 | MIT |
 | [React](https://react.dev/) | 19.3.1 | MIT |
-| React DOM | 19.3.1 | MIT |
+| [React DOM](https://react.dev/reference/react-dom) | 19.3.1 | MIT |
 | [Monaco Editor](https://microsoft.github.io/monaco-editor/) | 0.58.0 | MIT |
 | [PDF.js](https://mozilla.github.io/pdf.js/) | 6.5.438 | Apache-2.0 |
 | [TypeScript](https://www.typescriptlang.org/) | 7.1.2 | Apache-2.0 |
